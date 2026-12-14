@@ -32,7 +32,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                    rm -f .github/workflows/deploy.yml
           git add -A
+
           if ! git diff --cached --quiet; then
             git commit -m "Aggiungi progetto iniziale del gioco"
             git push
