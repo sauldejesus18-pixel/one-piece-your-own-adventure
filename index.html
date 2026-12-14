@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#082f49" />
+    <meta name="description" content="One Piece: Your Own Adventure - avventura RPG 3D." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-source.png" />
+    <title>One Piece – Your Own Adventure</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="loading">Preparazione dell'avventura…</div>
+      <div id="hud" class="hidden">
+        <div class="topbar"><div><strong id="player-name">Capitano</strong><small>Livello <span id="level">1</span> · EXP <span id="xp">0</span>/100</small></div><button id="menu-button">☰</button></div>
+        <div class="quest"><b>PRIMA AVVENTURA</b><span>Esplora l'isola e raggiungi il villaggio.</span></div>
+        <div class="controls">
+          <div id="joystick"><div id="stick"></div></div>
+          <div class="actions"><button id="interact">INTERAGISCI</button><button id="attack">ATTACCO</button></div>
+        </div>
+      </div>
+      <section id="start-screen" class="overlay">
+        <div class="panel">
+          <div class="emblem">☠</div>
+          <p class="eyebrow">UN'AVVENTURA TUTTA TUA</p>
+          <h1>YOUR OWN<br/>ADVENTURE</h1>
+          <p>Un nuovo viaggio comincia oltre l'orizzonte.</p>
+          <button id="start-button" class="primary">INIZIA L'AVVENTURA</button>
+          <small>Demo iniziale · Isola esplorabile · Salvataggio locale</small>
+        </div>
+      </section>
+      <section id="message" class="toast hidden"></section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

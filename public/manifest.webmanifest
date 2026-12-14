@@ -1,0 +1,17 @@
+{
+  "name": "One Piece – Your Own Adventure",
+  "short_name": "Your Adventure",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#082f49",
+  "theme_color": "#082f49",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "./icons/icon-source.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
