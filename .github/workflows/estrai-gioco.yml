@@ -1,0 +1,39 @@
+
+name: Estrai progetto gioco
+
+on:
+  push:
+    paths:
+      - one-piece-your-own-adventure-starter.zip
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica repository
+        uses: actions/checkout@v4
+
+      - name: Estrai progetto
+        run: |
+          if [ ! -f one-piece-your-own-adventure-starter.zip ]; then
+            echo "Archivio non presente, operazione saltata."
+            exit 0
+          fi
+          mkdir -p /tmp/game
+          unzip -q one-piece-your-own-adventure-starter.zip -d /tmp/game
+          cp -a /tmp/game/one-piece-your-own-adventure/. .
+          rm one-piece-your-own-adventure-starter.zip
+
+      - name: Salva i file nel repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiungi progetto iniziale del gioco"
+            git push
+          fi
